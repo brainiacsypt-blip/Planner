@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java + DSA Roadmap • 126 days</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FCF8F5; --panel:#F3EAE3; --card:#FFFFFF; --ink:#16131C; --muted:#7C7480; --line:#E7DCD3;
+  --lav:#D6CFFC; --pink:#F5C5C5; --apricot:#FBDBB4; --mint:#BDEBD2;
+  --sky:#C9E6F7;--sky-d:#58A9D6;--lav-d:#8E80E8; --pink-d:#E58F95; --apricot-d:#EDA24F; --mint-d:#4FBF8B;
+  --r-lg:26px; --r-md:20px; --r-sm:14px;
+  --font:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lav-d);outline-offset:2px}
+
+/* Layout */
+.shell{display:grid;grid-template-columns:88px minmax(0,1fr) 340px;gap:20px;padding:20px;min-height:100vh}
+.rail{position:sticky;top:20px;height:calc(100vh - 40px);background:var(--panel);border-radius:var(--r-lg);display:flex;flex-direction:column;align-items:center;padding:22px 0;gap:14px}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;margin-bottom:14px}
+.rail nav{display:flex;flex-direction:column;gap:12px}
+.ico{width:48px;height:48px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;position:relative;transition:background .15s,color .15s,transform .15s}
+.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico:hover{transform:translateY(-1px);background:var(--lav)}
+.ico.on{background:var(--ink);color:#fff}
+.ico[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:58px;top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;font-size:13px;padding:5px 10px;border-radius:10px;white-space:nowrap;z-index:20;pointer-events:none}
+.rail .spacer{flex:1}
+.avatar{width:44px;height:44px;border-radius:50%;background:conic-gradient(from 200deg,var(--lav-d),var(--pink-d),var(--apricot-d),var(--lav-d));display:grid;place-items:center;color:#fff;font-weight:700}
+
+main{padding:18px 8px 40px 8px;min-width:0}
+.eyebrow{color:var(--muted);font-size:14px}
+h1{font-size:clamp(38px,5vw,60px);line-height:1.04;letter-spacing:-.03em;font-weight:500;margin:6px 0 22px;max-width:14ch}
+h2{font-size:19px;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+h3{margin:0;font-weight:500;font-size:22px;line-height:1.2;letter-spacing:-.015em}
+.section-title{font-size:14px;color:var(--muted);margin:30px 0 12px;font-weight:500}
+.muted{color:var(--muted)}
+
+/* Filter pills */
+.pills{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.pill{border:0;background:var(--panel);border-radius:999px;padding:6px 18px 6px 6px;display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:500}
+.pill .dot{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.pill .dot svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pill.on{background:var(--ink);color:#fff}
+.pill.on .dot{background:#fff;color:var(--ink)}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tcard{border-radius:var(--r-md);padding:18px 18px 16px;min-height:178px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;border:0;transition:transform .15s}
+button.tcard:hover{transform:translateY(-2px)}
+.lav{background:var(--lav)}.pink{background:var(--pink)}.apricot{background:var(--apricot)}.mint{background:var(--mint)}.white{background:var(--card)}
+.tcard .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:8px}
+.chip i{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.75);display:grid;place-items:center}
+.chip svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badge{background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.tcard .meta{font-size:12.5px;display:flex;align-items:center;gap:8px;opacity:.85}
+.tcard .meta b{font-weight:700}
+.mini-bar{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.65);overflow:hidden}
+.mini-bar i{display:block;height:100%;background:var(--ink);border-radius:6px}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.stat{border-radius:var(--r-md);padding:18px}
+.stat small{display:block;font-size:13px;opacity:.75}
+.stat .n{font-size:34px;font-weight:500;letter-spacing:-.03em;margin-top:6px}
+
+.panelcard{background:var(--card);border-radius:var(--r-lg);padding:20px;margin:14px 0;border:1px solid var(--line)}
+.big-bar{height:12px;background:var(--panel);border-radius:12px;overflow:hidden;margin:14px 0 6px}
+.big-bar i{display:block;height:100%;background:var(--ink);border-radius:12px;transition:width .4s}
+
+/* Buttons & inputs */
+.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font-weight:500;transition:background .15s}
+.btn:hover{background:var(--lav)}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.primary:hover{background:#2b2636}
+.btn.sm{padding:6px 14px;font-size:13px}
+input[type=text],input[type=number],input:not([type]),textarea{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 14px;width:100%}
+input[type=number]{width:90px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink);vertical-align:middle;margin-right:10px}
+.check{display:flex;align-items:center;margin:12px 0 0;font-weight:500;cursor:pointer}
+
+/* Daily learning */
+.daynav{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.lesson{border-radius:var(--r-lg);padding:24px;margin:16px 0}
+.lesson .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px;font-weight:500}
+.lesson p{margin:10px 0;max-width:68ch}
+.lesson details{margin:14px 0;background:rgba(255,255,255,.6);border-radius:var(--r-sm);padding:12px 16px}
+.lesson summary{cursor:pointer;font-weight:500}
+pre{white-space:pre-wrap;font-family:var(--mono);font-size:13px;line-height:1.6;margin:10px 0 0}
+.lesson a{font-weight:700}
+.checks{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:8px 24px 22px;margin:16px 0}
+textarea.notes{min-height:120px;resize:vertical}
+
+/* Calendar */
+.month{margin:26px 0 10px;font-size:14px;color:var(--muted);font-weight:500}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.day{border:2px solid transparent;border-radius:var(--r-sm);background:var(--panel);padding:10px;text-align:left;line-height:1.25}
+.day b{display:block;font-size:18px;font-weight:500}
+.day small{color:var(--muted)}
+.day.done{background:var(--mint)}
+.day.cur{border-color:var(--ink)}
+.day:hover{background:var(--lav)}
+
+/* Java lab */
+.editor{background:#18141F;color:#EDE9F7;border:0;border-radius:var(--r-lg);padding:22px;min-height:300px;font-family:var(--mono);font-size:14px;line-height:1.7;resize:vertical;width:100%}
+.out{background:var(--ink);color:#BDEBD2;border-radius:var(--r-md);padding:18px;min-height:90px;font-family:var(--mono);font-size:13px;white-space:pre-wrap;margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;align-items:center}
+.row input{flex:1;min-width:160px}
+.row input#filename{flex:0 0 180px}
+
+/* Achievements / resources */
+.ach{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:var(--r-sm);background:var(--mint);margin:8px 0}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.links a{text-decoration:none;border-radius:var(--r-md);padding:20px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;font-weight:500;font-size:18px;letter-spacing:-.01em;transition:transform .15s}
+.links a:hover{transform:translateY(-2px)}
+.links a small{font-size:12.5px;opacity:.7;font-weight:400}
+
+/* Right panel */
+.side{position:sticky;top:20px;height:calc(100vh - 40px);overflow:auto;background:var(--panel);border-radius:var(--r-lg);padding:22px;scrollbar-width:none}
+.profile{text-align:center}
+.profile .avatar{width:64px;height:64px;font-size:24px;margin:6px auto 10px}
+.profile .name{font-size:20px;font-weight:500;letter-spacing:-.01em}
+.profile small{color:var(--muted)}
+.streak{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:var(--r-sm);padding:12px 16px;margin:16px 0;font-weight:500}
+.act{background:#fff;border-radius:var(--r-md);padding:16px}
+.act .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.act .big{font-size:24px;font-weight:500;letter-spacing:-.02em;color:var(--ink);margin:6px 0 2px}
+.act .big .badge{background:var(--apricot);font-size:12px;margin-left:8px;vertical-align:middle}
+.chart{display:flex;gap:8px;align-items:flex-end;height:120px;margin-top:14px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
+.col .t{flex:1;width:100%;background:var(--panel);border-radius:10px;display:flex;flex-direction:column-reverse;overflow:hidden;border:2px solid transparent}
+.col.cur .t{border-color:var(--ink)}
+.col .t i{display:block;width:100%}
+.col span{font-size:11px;color:var(--muted)}
+.legend{display:flex;gap:12px;font-size:11.5px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.side h4{margin:22px 0 10px;font-size:14px;font-weight:500;color:var(--muted)}
+.mycourse{display:block;width:100%;border:0;border-radius:var(--r-md);padding:14px 16px;margin-bottom:10px;text-align:left}
+.mycourse .top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:500}
+.mycourse .tt{font-size:16.5px;font-weight:500;line-height:1.25;margin-top:8px;letter-spacing:-.01em}
+
+
+.sky{background:var(--sky)}
+.ach.pink{background:var(--pink)}
+.tcard h3.sm{font-size:18px;line-height:1.25}
+.tcard .meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.chart.weeks{gap:4px}
+.chart.weeks .col span{font-size:9px}
+.chart.weeks .t{border-radius:6px}
+input[type=date]{width:auto}
+.crow{display:flex;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line);font-weight:500;cursor:pointer}
+.crow:last-child{border-bottom:0}
+.crow.on span{text-decoration:line-through;color:var(--muted)}
+.crow input{margin-right:12px}
+.del{margin-left:auto;border:0;background:transparent;font-size:18px;line-height:1;color:var(--muted);padding:4px 8px;border-radius:8px}
+.del:hover{background:rgba(0,0,0,.08)}
+.rules{margin:8px 0 0;padding-left:20px}.rules li{margin:6px 0}
+.quote{border-radius:var(--r-lg);background:var(--ink);color:#fff;padding:26px;margin-top:26px;font-size:22px;line-height:1.3;letter-spacing:-.02em;font-weight:500}
+.quote small{display:block;margin-top:8px;font-size:14px;font-weight:400;opacity:.7;letter-spacing:0}
+.counter{display:flex;align-items:center;gap:14px;margin-top:6px}.counter b{font-size:34px;font-weight:500;letter-spacing:-.03em;min-width:3ch;text-align:center}
+.hint{background:rgba(255,255,255,.65);border-radius:var(--r-sm);padding:10px 14px;margin:12px 0}
+@media(max-width:1180px){
+  .shell{grid-template-columns:88px minmax(0,1fr)}
+  .side{grid-column:2;position:static;height:auto}
+}
+@media(max-width:720px){
+  .shell{grid-template-columns:1fr;padding:12px 12px 96px}
+  .rail{position:fixed;inset:auto 12px 12px 12px;top:auto;height:auto;flex-direction:row;justify-content:center;padding:10px;z-index:30;border-radius:999px;box-shadow:0 10px 30px rgba(22,19,28,.18)}
+  .rail nav{flex-direction:row;gap:6px}
+  .rail .logo,.rail .spacer,.rail .avatar{display:none}
+  .ico{width:44px;height:44px}
+  .ico[data-tip]:hover::after{display:none}
+  .side{grid-column:1}
+  main{padding:10px 2px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="logo" aria-hidden="true">J</div>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="spacer"></div>
+    <div class="avatar" id="av" aria-hidden="true">S</div>
+  </aside>
+  <main id="app"></main>
+  <aside class="side" id="side" aria-label="Progress"></aside>
+</div>
+<script>
+const TELUSKO='https://youtube.com/playlist?list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5';
+const KUNAL='https://www.youtube.com/playlist?list=PL9gnSGHSqcnr_DxHsP7AW9ftq0AtAyYqJ';
+/* [lecture topic, practice] for Day 1..126 */
+const D=[
+["Java Introduction, JDK Setup, First Program and How Java Works","Print personal details."],
+["Variables, Data Types, Literals and Type Conversion","Temperature converter."],
+["Arithmetic, Relational and Logical Operators","Simple calculator."],
+["If Else, Else If, Ternary Operator and Switch","Grade calculator and even/odd."],
+["While, Do While and For Loop","Tables, factorial and digit sum."],
+["Classes, Objects, JDK, JRE, JVM and Methods","Create a Student class."],
+["Weekly Revision","Solve 5 basic Java programs."],
+["Method Overloading, Stack and Heap Memory, Array Basics","Overloaded calculator."],
+["Arrays, Multidimensional, Jagged and 3D Arrays","Maximum, minimum and array sum."],
+["Array of Objects, Enhanced For Loop and Strings","Store and display student data."],
+["String Immutability, StringBuffer, StringBuilder and Static","Reverse a string."],
+["Encapsulation, Getters, Setters and This Keyword","Bank Account class."],
+["Constructors, Naming Conventions and Anonymous Objects","Employee management program."],
+["Weekly Revision","Mini Project — Student Marks Manager."],
+["Inheritance and Its Types","Animal and Dog classes."],
+["This, Super, Method Overriding, Packages and Access Modifiers","Parent and Child classes."],
+["Polymorphism, Dynamic Method Dispatch, Final and Object Class","Different payment methods."],
+["Upcasting, Downcasting, Wrapper Classes and Abstract Classes","Abstract Shape class."],
+["Inner Classes, Anonymous Classes and Interfaces","Vehicle interface."],
+["Enums, Annotations, Functional Interfaces and Lambda","Lambda-based calculator."],
+["Weekly Revision","Mini Project — Library Management System."],
+["Exception Handling, Try Catch, Multiple Catch, Throw and Throws","Handle invalid inputs."],
+["Custom Exceptions, Scanner, BufferedReader, Try with Resources and Threads Introduction","User input validation."],
+["Multithreading, Runnable, Thread Priority, Race Conditions and Thread States","Run two threads."],
+["Collection API, ArrayList, Set, Map, Comparator and Comparable","Student ranking system."],
+["Stream API, ForEach, Map, Filter, Reduce, Sorted and remaining Java updates, var, sealed classes, records","Filter and sort student marks."],
+["JUnit 5 Tutorial — First Half","Write basic unit tests."],
+["JUnit 5 Tutorial — Second Half","Complete all remaining Telusko videos. Revision — Test the calculator program."],
+["Arrays and ArrayList — Part 1","Array input and output."],
+["Arrays and ArrayList — Part 2","Reverse and swap elements."],
+["Linear Search — Part 1","Search an element."],
+["Linear Search — Part 2","Search in a 2D array."],
+["Binary Search Theory and Code","Implement binary search."],
+["Binary Search Interview Questions — Part 1","Ceiling and floor problems."],
+["Weekly Revision","Solve 3 searching problems."],
+["Binary Search Interview Questions — Part 2","First and last occurrence."],
+["Binary Search Interview Questions — Part 3","Mountain array."],
+["Binary Search Interview Questions — Part 4","Rotated sorted array."],
+["Binary Search Interview Questions — Part 5","Repeat difficult questions."],
+["Binary Search in 2D Arrays","Matrix searching."],
+["Bubble Sort","Implement without watching."],
+["Weekly Revision","Solve 3 binary search problems."],
+["Selection and Insertion Sort","Implement both algorithms."],
+["Cycle Sort — Part 1","Missing number."],
+["Cycle Sort — Part 2","Find duplicate numbers."],
+["Strings and StringBuilder — Part 1","Palindrome check."],
+["Strings and StringBuilder — Part 2","Reverse words and count vowels."],
+["Pattern Questions","Solve 5 patterns."],
+["Weekly Revision","Implement all sorting algorithms without referring to notes."],
+["Introduction to Recursion — Part 1","Print numbers recursively."],
+["Introduction to Recursion — Part 2","Fibonacci and factorial."],
+["Time and Space Complexity — Part 1","Understand Big O notation."],
+["Time and Space Complexity — Part 2","Analyse loops."],
+["Time and Space Complexity — Part 3","Analyse recursive functions."],
+["Bitwise Operators — Part 1","Odd/even using bits."],
+["Weekly Revision","Revise recursion and complexity."],
+["Bitwise Operators — Part 2","Find unique number using XOR."],
+["Bitwise Operators — Part 3","Power of two and set bits."],
+["Maths for DSA — Part 1","Prime numbers and factors."],
+["Maths for DSA — Part 2","GCD, LCM and square root."],
+["Recursion Level 1 — Part 1","Sum and product of digits."],
+["Recursion Level 1 — Part 2","Reverse number and count zeros."],
+["Weekly Revision","Solve 4 easy recursion problems."],
+["Recursion Array Questions — Part 1","Check whether array is sorted."],
+["Recursion Array Questions — Part 2","Find all occurrences."],
+["Recursive Patterns, Bubble Sort and Selection Sort","Recursive sorting."],
+["Merge Sort","Implement merge sort."],
+["Quick Sort","Implement quick sort."],
+["Subsets, Subsequences and String Questions — Part 1","Generate subsequences."],
+["Weekly Revision","Revise merge sort and quick sort."],
+["Subsets and Subsequences — Part 2","Generate subsets."],
+["Permutations and Recursion Interview Questions","String permutations and dice."],
+["Backtracking and Maze — Part 1","Count possible paths."],
+["Backtracking and Maze — Part 2","Print all valid paths."],
+["N-Queens and N-Knights Tutorial — Part 1","Dry run N-Queens."],
+["N-Queens, N-Knights and Sudoku Solver — Part 2","Implement with guidance."],
+["Weekly Revision","Revise recursion and backtracking."],
+["Linked List Tutorial — Part 1","Singly linked list insertion."],
+["Linked List Tutorial — Part 2","Deletion, doubly and circular linked lists."],
+["Linked List Interview — Part 1","Find middle node."],
+["Linked List Interview — Part 2","Detect a cycle."],
+["Linked List Interview — Part 3","Reverse a linked list."],
+["Linked List Interview — Part 4","Merge two sorted lists."],
+["Weekly Revision","Implement a linked list from scratch."],
+["Stacks and Queues — Part 1","Implement stack."],
+["Stacks and Queues — Part 2","Implement queue."],
+["Stack and Queue Interview — Part 1","Valid parentheses."],
+["Stack and Queue Interview — Part 2","Queue using stacks."],
+["Stack and Queue Interview — Part 3","Revise difficult questions."],
+["Tic Tac Toe Java Tutorial","Build the complete game."],
+["Weekly Revision","Revise linked lists, stacks and queues."],
+["Binary Trees — Part 1","Create a binary tree."],
+["Binary Trees — Part 2","Tree traversals."],
+["Binary Trees — Part 3","Binary search tree operations."],
+["AVL Trees","Understand tree rotations."],
+["Segment Trees — Part 1","Build a segment tree."],
+["Segment Trees — Part 2","Range sum queries."],
+["Weekly Revision","Implement tree traversals independently."],
+["StringBuffer and Data Formatting","String manipulation."],
+["BigInteger and BigDecimal","Large number calculations."],
+["File Handling in Java","Read and write a text file."],
+["Binary Tree Interview — Part 1","Tree height and depth."],
+["Binary Tree Interview — Part 2","Level order traversal."],
+["Binary Tree Interview — Part 3","Tree diameter."],
+["Weekly Revision","Solve 2 tree problems."],
+["Binary Tree Interview — Part 4","Invert binary tree."],
+["Binary Tree Interview — Part 5","Validate BST."],
+["Binary Tree Interview — Part 6","Repeat one difficult problem."],
+["Heap and Priority Queue — Part 1","Heap insertion."],
+["Heap and Priority Queue — Part 2","Find kth largest element."],
+["HashMap and HashTable — Part 1","Frequency counting."],
+["Weekly Revision","Revise trees and heaps."],
+["HashMap and HashTable — Part 2","Two Sum."],
+["Karp-Rabin String Matching","Substring searching."],
+["Count Sort and Radix Sort","Implement both."],
+["Huffman Coding","Understand compression logic."],
+["Range Query and Square Root Decomposition","Range sum problem."],
+["Binary Tree from Preorder and Inorder Traversal","Construct a small tree."],
+["Weekly Revision","Revise hashing and advanced sorting."],
+["Vertical Order Traversal","Dry run and implement."],
+["Word Ladder","Understand BFS approach."],
+["Two Sum IV and Kth Smallest Element in BST","Solve both problems."],
+["Binary Tree to Doubly Linked List and Recover Swapped BST Nodes","Dry run both questions."],
+["Complete Java Revision","OOP, Collections, Exceptions, Multithreading and Streams."],
+["Complete DSA Revision","Arrays, Searching, Sorting, Recursion, Linked Lists, Stacks, Queues and Trees."],
+["FINAL SELF-ASSESSMENT","Complete a 2-hour coding test. Identify weak topics. Complete any pending lectures."]
+];
+const WEEKS=['Java fundamentals','Arrays and objects','Object-oriented programming','Advanced core Java','Arrays and searching','Binary search and sorting','Sorting and strings','Recursion and complexity','Mathematics for DSA','Recursive algorithms','Backtracking','Linked list','Stacks and queues','Trees','Java utilities and trees','Trees, heaps and hashing','Advanced algorithms','Final interview questions'];
+const PH=[
+ {n:'Core Java',full:'Complete core Java',s:0,e:28,c:'lav',d:'var(--lav-d)',i:'cube',pl:TELUSKO,by:'Telusko'},
+ {n:'Arrays and sorting',full:'Arrays, searching and sorting',s:28,e:49,c:'pink',d:'var(--pink-d)',i:'list',pl:KUNAL,by:'Kunal Kushwaha'},
+ {n:'Recursion',full:'Recursion and backtracking',s:49,e:77,c:'apricot',d:'var(--apricot-d)',i:'refresh',pl:KUNAL,by:'Kunal Kushwaha'},
+ {n:'Lists and stacks',full:'Linked list, stacks and queues',s:77,e:91,c:'mint',d:'var(--mint-d)',i:'link',pl:KUNAL,by:'Kunal Kushwaha'},
+ {n:'Trees and advanced',full:'Trees and advanced DSA',s:91,e:126,c:'sky',d:'var(--sky-d)',i:'tree',pl:KUNAL,by:'Kunal Kushwaha'}
+];
+const ROUTINE=[['Revise the previous topic','10 min'],['Watch the video lectures','45–60 min'],['Coding practice','30–45 min'],['Write short notes','5 min']];
+const RULES=['Write every important code yourself.','Avoid copying solutions directly.','Maintain a separate notebook for mistakes.','Complete pending targets on Sundays.','Split long lectures into the assigned parts.','Mark completed targets with a tick.'];
+const NOTES={76:'Important: skip Kunal’s OOP lecture series here. Continue directly from the Linked List tutorial.',77:'Important: skip Kunal’s OOP lecture series. Continue directly from the Linked List tutorial.'};
+const CL=['Complete Telusko Java Playlist','Complete Selected Kunal DSA Lectures','Java Fundamentals','Object-Oriented Programming','Exception Handling','Multithreading','Collections Framework','Lambda Expressions','Stream API','JUnit Basics','Arrays and Strings','Searching Algorithms','Sorting Algorithms','Time and Space Complexity','Mathematics and Bit Manipulation','Recursion','Backtracking','Linked Lists','Stacks and Queues','Binary Trees and BST','AVL and Segment Trees','Heaps and Priority Queues','Hashing','File Handling','Complete 3 Mini Projects','Attempt 120+ Coding Problems','Complete Final Revision'];
+
+const N=D.length,KEY='java-dsa-roadmap-v1';
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const EMPTY=()=>({tasks:{},notes:{},code:{},mistakes:[],checklist:{},problems:0,name:'',start:iso(new Date())});
+let state;try{state=Object.assign(EMPTY(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){state=EMPTY()}
+let day=0,view='Dashboard',filter='all';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){console.warn('Could not save',e)}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateOf=i=>{const [y,m,d]=state.start.split('-').map(Number);return new Date(y,m-1,d+i)};
+const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const fmtShort=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const app=document.querySelector('#app');
+
+/* Icons */
+const P={
+  home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/>',
+  pen:'<path d="M4 20l4-1 11-11a2.8 2.8 0 00-4-4L4 15z"/><path d="M13.5 6.5l4 4"/>',
+  check:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12.5l3 3 5-6"/>',
+  link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+  cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  tree:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M6 8.5v1a3 3 0 003 3h6a3 3 0 003-3v-1M12 12.5v3"/>',
+  list:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+  refresh:'<path d="M20 11a8 8 0 00-14-4L4 9M4 4v5h5M4 13a8 8 0 0014 4l2-2M20 20v-5h-5"/>'
+};
+const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const NAV=[['Dashboard','home'],['Roadmap','calendar'],['Today','book'],['Notebook','pen'],['Checklist','check'],['Resources','link']];
+
+/* Helpers */
+const phaseOf=i=>PH.find(p=>i>=p.s&&i<p.e);
+const done=i=>[0,1,2,3].every(k=>state.tasks[i+'-'+k]);
+const count=()=>D.filter((_,i)=>done(i)).length;
+const dayPct=i=>[0,1,2,3].filter(k=>state.tasks[i+'-'+k]).length*25;
+const curDay=()=>{const i=D.findIndex((_,k)=>!done(k));return i<0?N-1:i};
+const streak=()=>{let last=-1;D.forEach((_,i)=>{if(done(i))last=i});let s=0;for(let j=last;j>=0&&done(j);j--)s++;return s};
+const weekDone=w=>{let c=0;for(let i=w*7;i<w*7+7;i++)if(done(i))c++;return c};
+const phaseDone=p=>{let c=0;for(let i=p.s;i<p.e;i++)if(done(i))c++;return c};
+const isRev=i=>D[i][0]==='Weekly Revision';
+const title=i=>isRev(i)?'Weekly revision':D[i][0];
+const first=()=>(state.name||'Student').trim().split(' ')[0];
+
+/* Actions */
+function go(v){view=v;render();scrollTo(0,0)}
+function openDay(i){day=i;go('Today')}
+function setFilter(f){filter=f;render()}
+function toggle(k,v){const y=scrollY;state.tasks[day+'-'+k]=v;save();render();scrollTo(0,y)}
+function markAll(v){const y=scrollY;[0,1,2,3].forEach(k=>state.tasks[day+'-'+k]=v);save();render();scrollTo(0,y)}
+function toggleCL(i,v){const y=scrollY;state.checklist[i]=v;save();render();scrollTo(0,y)}
+function addMistake(){const el=document.querySelector('#mis'),t=el.value.trim();if(!t)return;state.mistakes.unshift({t,d:new Date().toLocaleDateString('en-GB'),day:curDay()+1});save();render()}
+function delMistake(i){state.mistakes.splice(i,1);save();render()}
+function bump(n){state.problems=Math.max(0,state.problems+n);save();render()}
+function downloadCode(){const c=document.querySelector('#code').value;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/plain'}));a.download='Day'+(day+1)+'.java';a.click()}
+function exportData(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='java-dsa-progress.json';a.click()}
+function importData(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!=='object'||!d.tasks)throw 0;if(!confirm('Replace current progress with this file?'))return;state=Object.assign(EMPTY(),d);save();day=curDay();render();alert('Progress imported.')}catch(e){alert('That file is not a valid progress export.')}};r.readAsText(f)}
+function resetAll(){if(confirm('Delete ALL progress, notes and mistakes on this browser? This cannot be undone.')&&confirm('Really reset everything?')){const keep={name:state.name,start:state.start};state=Object.assign(EMPTY(),keep);save();day=0;render()}}
+
+/* Right panel */
+function sidePanel(){
+  const c=count(),cd=curDay(),ph=phaseOf(cd),cw=Math.floor(cd/7),p=Math.round(c/N*100);
+  const cols=WEEKS.map((_,w)=>`<div class="col ${w===cw?'cur':''}"><div class="t" title="Week ${w+1}: ${weekDone(w)}/7 days"><i style="height:${weekDone(w)/7*100}%;background:${phaseOf(w*7).d}"></i></div><span>${w+1}</span></div>`).join('');
+  document.querySelector('#av').textContent=first()[0].toUpperCase();
+  document.querySelector('#side').innerHTML=`
+    <div class="profile"><div class="avatar">${esc(first()[0].toUpperCase())}</div><div class="name">${esc(state.name||'Student')}</div><small>Day ${cd+1} of ${N}</small></div>
+    <div class="streak"><span>Current streak</span><span>${streak()} ${streak()===1?'day':'days'}</span></div>
+    <div class="act"><div class="top"><span>Activity by week</span><span>${WEEKS.length} weeks</span></div>
+      <div class="big">${c} ${c===1?'day':'days'} done<span class="badge">${p}%</span></div>
+      <div class="chart weeks">${cols}</div>
+      <div class="legend">${PH.map(x=>`<span><b style="background:${x.d}"></b>${x.n}</span>`).join('')}</div></div>
+    <h4>Today’s targets</h4>
+    <button class="mycourse ${ph.c}" onclick="openDay(${cd})"><div class="top"><span>${ph.n}</span><span class="badge">${dayPct(cd)}%</span></div><div class="tt">${esc(title(cd))}</div></button>
+    <button class="mycourse apricot" onclick="openDay(${cd})"><div class="top"><span>Practice</span><span class="badge">${state.tasks[cd+'-2']?'Done':'To do'}</span></div><div class="tt">${esc(D[cd][1])}</div></button>`;
+}
+
+/* Views */
+function render(){
+  document.querySelector('#nav').innerHTML=NAV.map(([v,ic])=>`<button class="ico ${v===view?'on':''}" data-tip="${v}" aria-label="${v}" ${v===view?'aria-current="page"':''} onclick="go('${v}')">${svg(ic)}</button>`).join('');
+  const sub=`${N} days · 18 weeks · 1.5–2 hours a day`;
+  const head=t=>`<div class="eyebrow">${sub}</div><h1>${t}</h1>`;
+  const cd=curDay();
+
+  if(view==='Dashboard'){
+    const filters=[['all','All','grid'],...PH.map((p,k)=>[k,p.n,p.i])];
+    const pool=D.map((_,i)=>i).filter(i=>filter==='all'||(i>=PH[filter].s&&i<PH[filter].e));
+    let list=pool.filter(i=>!done(i)).slice(0,6);if(!list.length)list=pool.slice(-6);
+    const cards=list.map(i=>{const p=phaseOf(i);return `<button class="tcard ${p.c}" onclick="openDay(${i})"><div class="top"><span class="chip"><i>${svg(p.i)}</i>${p.n}</span><span class="badge">Day ${i+1}</span></div><h3 class="sm">${esc(title(i))}</h3><div class="meta"><b>${fmtShort(dateOf(i))}</b><span>${done(i)?'Completed':esc(D[i][1])}</span></div></button>`}).join('');
+    const wk=WEEKS.filter((_,w)=>weekDone(w)===7).length;
+    const stats=[['lav','Days completed',count()+' / '+N],['pink','Weeks completed',wk+' / 18'],['apricot','Problems solved',state.problems+' / 120'],['mint','Mistakes logged',state.mistakes.length]];
+    const phases=PH.map(p=>{const d=phaseDone(p),t=p.e-p.s;return `<div class="tcard ${p.c}" style="min-height:140px"><div class="top"><span class="chip"><i>${svg(p.i)}</i>${p.n}</span><span class="badge">${d}/${t}</span></div><h3 class="sm">${p.full}</h3><div class="meta"><div class="mini-bar"><i style="width:${d/t*100}%"></i></div><span>Days ${p.s+1}–${p.e}</span></div></div>`}).join('');
+    app.innerHTML=`<div class="eyebrow">${sub}</div><h1 style="max-width:18ch">Learn Java and DSA, one day at a time.</h1>
+      <div class="pills">${filters.map(([f,l,ic])=>`<button class="pill ${filter===f?'on':''}" onclick="setFilter(${typeof f==='number'?f:"'all'"})"><span class="dot">${svg(ic)}</span>${l}</button>`).join('')}</div>
+      <div class="section-title">Up next</div><div class="cards">${cards}</div>
+      <div class="section-title">Your progress</div>
+      <div class="stats">${stats.map(s=>`<div class="stat ${s[0]}"><small>${s[1]}</small><div class="n">${s[2]}</div></div>`).join('')}</div>
+      <div class="panelcard"><h2>Roadmap progress</h2><div class="big-bar"><i style="width:${count()/N*100}%"></i></div><p class="muted" style="margin:6px 0 16px">${Math.round(count()/N*100)}% complete</p><button class="btn primary" onclick="openDay(${cd})">Continue with day ${cd+1}</button></div>
+      <div class="section-title">Phases</div><div class="cards">${phases}</div>
+      <div class="section-title">Daily routine</div>
+      <div class="stats">${ROUTINE.map((r,i)=>`<div class="stat ${['lav','pink','apricot','mint'][i]}"><small>${r[1]}</small><div class="n" style="font-size:19px;line-height:1.25">${r[0]}</div></div>`).join('')}</div>
+      <div class="panelcard"><h2>Rules</h2><ul class="rules">${RULES.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+      <div class="quote">Consistency over intensity.<small>Even on a bad day, study for 30 minutes.</small></div>`;
+  }
+
+  else if(view==='Roadmap'){
+    let html='';
+    WEEKS.forEach((w,wi)=>{
+      const p=phaseOf(wi*7);
+      html+=`<div class="month">Week ${wi+1} · ${w} · ${weekDone(wi)}/7 done</div><div class="days">`;
+      for(let i=wi*7;i<wi*7+7;i++)html+=`<button class="day ${done(i)?'done':''} ${i===cd?'cur':''}" title="${esc(title(i))}" onclick="openDay(${i})"><b>${i+1}</b><small>${fmtShort(dateOf(i))}</small></button>`;
+      html+='</div>';
+    });
+    app.innerHTML=head('Roadmap')+`<div class="legend" style="margin-top:-8px;font-size:13px">${PH.map(x=>`<span><b style="background:${x.d}"></b>${x.full} (days ${x.s+1}–${x.e})</span>`).join('')}</div>`+html;
+  }
+
+  else if(view==='Today'){
+    const p=phaseOf(day),w=Math.floor(day/7);
+    const note=NOTES[day]?`<div class="hint">${NOTES[day]}</div>`:'';
+    const sunday=dateOf(day).getDay()===0?`<div class="hint">It’s a Sunday: finish any pending targets from this week.</div>`:'';
+    app.innerHTML=`<div class="eyebrow">${fmt(dateOf(day))} · ${dayPct(day)}% done</div><h1>Day ${day+1}</h1>
+      <div class="daynav"><button class="btn" onclick="openDay(Math.max(0,day-1))">Previous</button><button class="btn" onclick="openDay(Math.min(N-1,day+1))">Next</button>${day!==cd?`<button class="btn" onclick="openDay(${cd})">Jump to current day</button>`:''}</div>
+      <section class="lesson ${p.c}"><div class="head"><span class="chip"><i>${svg(p.i)}</i>${p.full}</span><span class="badge">Week ${w+1} · ${WEEKS[w]}</span></div>
+        <h3>${esc(title(day))}</h3>
+        <p><b>Practice:</b> ${esc(D[day][1])}</p>${note}${sunday}
+        <a class="btn sm" href="${p.pl}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;margin-top:6px">Open ${p.by} playlist</a></section>
+      <div class="checks">${ROUTINE.map((r,k)=>`<label class="crow ${state.tasks[day+'-'+k]?'on':''}"><input type="checkbox" ${state.tasks[day+'-'+k]?'checked':''} onchange="toggle(${k},this.checked)"><span>${r[0]} · ${r[1]}</span></label>`).join('')}
+        <div style="margin-top:14px"><button class="btn sm" onclick="markAll(${!done(day)})">${done(day)?'Clear all':'Mark all done'}</button></div></div>
+      <div class="section-title">Short notes</div>
+      <textarea class="notes" placeholder="What did you learn today?" oninput="state.notes[day]=this.value;save()">${esc(state.notes[day])}</textarea>
+      <div class="section-title">Code scratchpad</div>
+      <textarea id="code" class="editor" spellcheck="false" placeholder="// Write your own solution here" oninput="state.code[day]=this.value;save()">${esc(state.code[day])}</textarea>
+      <div class="row"><button class="btn" onclick="downloadCode()">Download .java</button></div>`;
+  }
+
+  else if(view==='Notebook'){
+    app.innerHTML=head('Notebook')+`<div class="stats"><div class="stat apricot"><small>Coding problems solved · target 120+</small><div class="counter"><button class="btn sm" onclick="bump(-1)" aria-label="Minus one">−</button><b>${state.problems}</b><button class="btn sm primary" onclick="bump(1)" aria-label="Plus one">+</button></div></div></div>
+      <div class="section-title">Mistakes notebook</div>
+      <div class="panelcard" style="margin-top:0"><textarea id="mis" class="notes" style="min-height:90px" placeholder="What went wrong, and what is the right approach?"></textarea><div class="row"><button class="btn primary" onclick="addMistake()">Add mistake</button></div></div>
+      ${state.mistakes.length?state.mistakes.map((m,i)=>`<div class="ach pink"><span>${esc(m.t)}<br><small>Day ${m.day} · ${esc(m.d)}</small></span><button class="del" onclick="delMistake(${i})" aria-label="Delete">×</button></div>`).join(''):'<p class="muted">No mistakes logged yet. Writing them down is how you stop repeating them.</p>'}`;
+  }
+
+  else if(view==='Checklist'){
+    const c=CL.filter((_,i)=>state.checklist[i]).length;
+    app.innerHTML=head('Final checklist')+`<div class="panelcard" style="margin-top:0"><h2>${c} of ${CL.length} complete</h2><div class="big-bar"><i style="width:${c/CL.length*100}%"></i></div>
+      ${CL.map((t,i)=>`<label class="crow ${state.checklist[i]?'on':''}"><input type="checkbox" ${state.checklist[i]?'checked':''} onchange="toggleCL(${i},this.checked)"><span>${t}</span></label>`).join('')}</div>`;
+  }
+
+  else{
+    const links=[['lav','Telusko Java','Core Java playlist',TELUSKO],['pink','Kunal Kushwaha DSA','DSA playlist',KUNAL]];
+    app.innerHTML=head('Resources')+`<div class="links">${links.map(l=>`<a class="${l[0]}" href="${l[3]}" target="_blank" rel="noopener">${l[1]}<small>${l[2]}</small></a>`).join('')}</div>
+      <div class="section-title">Settings</div>
+      <div class="panelcard" style="margin-top:0"><div class="row"><label class="muted" style="display:flex;gap:10px;align-items:center;flex:1;min-width:220px">Name <input type="text" value="${esc(state.name)}" placeholder="Your name" onchange="state.name=this.value;save();render()"></label>
+        <label class="muted" style="display:flex;gap:10px;align-items:center">Day 1 date <input type="date" value="${state.start}" onchange="if(this.value){state.start=this.value;save();render()}"></label></div>
+        <div class="row"><button class="btn primary" onclick="exportData()">Export progress</button><button class="btn" onclick="document.querySelector('#imp').click()">Import progress</button><input id="imp" type="file" accept="application/json" hidden onchange="importData(this.files[0])"><button class="btn" onclick="resetAll()">Reset everything</button></div>
+        <p class="muted" style="margin:6px 0 0">Everything is stored in this browser only. Export a backup now and then.</p></div>`;
+  }
+  sidePanel();
+}
+day=curDay();
+render();
+
+</script>
+</body>
+</html>
